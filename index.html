@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Go Wasm Markdown</title>
+    <style>
+        body { font-family: sans-serif; padding: 20px; }
+        h1 { margin-bottom: 10px; }
+    </style>
+</head>
+<body>
+    <h1>Go Wasm Markdown Editor</h1>
+
+    <!-- Load the Go Wasm support script -->
+    <script src="wasm_exec.js"></script>
+    <script>
+        const go = new Go();
+
+        WebAssembly.instantiateStreaming(fetch("main.wasm"), go.importObject)
+            .then((result) => {
+                go.run(result.instance);
+            })
+            .catch((err) => {
+                console.error("Failed to load Wasm:", err);
+                document.body.innerHTML += `<p style="color:red;">Failed to load Wasm: ${err}</p>`;
+            });
+    </script>
+</body>
+</html>
